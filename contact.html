@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopNow - Contact</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Shop<span>Now</span></a>
+      <nav class="nav" id="nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+        <a href="cart.html" class="nav-link cart-link"><i class="fas fa-shopping-cart"></i> Cart <span class="badge cart-badge-count" style="display:none">0</span></a>
+      </nav>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <h1>Contact <span>Us</span></h1>
+    <p>Hum aapki madad ke liye hamesha tayyar hain</p>
+  </div>
+
+  <section class="section contact-section">
+    <div class="contact-grid">
+
+      <!-- CONTACT INFO -->
+      <div class="contact-info">
+        <h2 class="section-title" style="text-align:left">Get in <span>Touch</span></h2>
+        <p>Koi bhi sawal ya masla ho — hum yahan hain! Apna message bhejein ya directly call karein.</p>
+
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="ci-icon"><i class="fas fa-phone-alt"></i></div>
+            <div>
+              <h4>Phone</h4>
+              <p>+92 300 1234567</p>
+              <p>+92 21 1234567</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h4>Email</h4>
+              <p>info@shopnow.pk</p>
+              <p>support@shopnow.pk</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <h4>Address</h4>
+              <p>123 Main Street, Clifton</p>
+              <p>Karachi, Pakistan</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <h4>Working Hours</h4>
+              <p>Mon – Sat: 9AM – 9PM</p>
+              <p>Sunday: 10AM – 6PM</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="socials" style="margin-top:2rem">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+
+      <!-- CONTACT FORM -->
+      <div class="contact-form-wrap">
+        <h2 class="section-title" style="text-align:left">Send a <span>Message</span></h2>
+        <div class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="Ali Hassan" id="cName"/>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="ali@example.com" id="cEmail"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+92 300 0000000" id="cPhone"/>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <select id="cSubject">
+              <option value="">-- Select Subject --</option>
+              <option>Order Inquiry</option>
+              <option>Return/Refund</option>
+              <option>Product Question</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="5" placeholder="Apna message yahan likhein..." id="cMsg"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="submitForm()" style="width:100%">Send Message <i class="fas fa-paper-plane"></i></button>
+          <div id="formSuccess" class="form-success" style="display:none">
+            <i class="fas fa-check-circle"></i> Shukriya! Aapka message mil gaya. Hum jald hi rabta karenge.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq-section">
+    <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Delivery kitne din mein hoti hai? <i class="fas fa-plus"></i></div>
+        <div class="faq-a">Karachi mein 1-2 din aur baaki Pakistan mein 3-5 working days mein delivery ho jaati hai.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Return policy kya hai? <i class="fas fa-plus"></i></div>
+        <div class="faq-a">Aap 7 din ke andar product return kar sakte hain agar product damaged ho ya wrong item aaya ho.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Payment ke kya kya options hain? <i class="fas fa-plus"></i></div>
+        <div class="faq-a">Cash on Delivery, JazzCash, EasyPaisa, aur Credit/Debit Card sab accept hote hain.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Order track kaise karein? <i class="fas fa-plus"></i></div>
+        <div class="faq-a">Order place hone ke baad aapko tracking number SMS ya email se milega jisse aap courier website par track kar sakte hain.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Shop<span>Now</span></a>
+        <p>Pakistan ka #1 online shopping destination.</p>
+        <div class="socials">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a><a href="products.html">Products</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p><i class="fas fa-phone"></i> +92 300 1234567</p>
+        <p><i class="fas fa-envelope"></i> info@shopnow.pk</p>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 ShopNow. All rights reserved.</p></div>
+  </footer>
+
+  <script src="cart-engine.js"></script>
+  <script src="script.js"></script>
+  <script>
+    function submitForm() {
+      const name = document.getElementById('cName').value;
+      const email = document.getElementById('cEmail').value;
+      const msg = document.getElementById('cMsg').value;
+      if (!name || !email || !msg) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+      document.getElementById('formSuccess').style.display = 'flex';
+      document.getElementById('contactForm').querySelector('.btn').style.display = 'none';
+    }
+    function toggleFaq(el) {
+      const answer = el.nextElementSibling;
+      const icon = el.querySelector('i');
+      const isOpen = answer.style.maxHeight;
+      document.querySelectorAll('.faq-a').forEach(a => a.style.maxHeight = '');
+      document.querySelectorAll('.faq-q i').forEach(i => { i.className='fas fa-plus'; });
+      if (!isOpen) {
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        icon.className = 'fas fa-minus';
+      }
+    }
+  </script>
+</body>
+</html>

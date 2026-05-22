@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopNow - Cart</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Shop<span>Now</span></a>
+      <nav class="nav" id="nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="cart.html" class="nav-link active cart-link">
+          <i class="fas fa-shopping-cart"></i> Cart
+          <span class="badge cart-badge-count" style="display:none">0</span>
+        </a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <h1>Shopping <span>Cart</span></h1>
+    <p>Review your selected items</p>
+  </div>
+
+  <section class="section cart-section">
+    <div class="cart-grid">
+
+      <!-- CART ITEMS (rendered by JS) -->
+      <div class="cart-items-wrap">
+        <div class="cart-items-header">
+          <h3 id="cartHeading">Cart Items <span id="cartCountLabel">(0)</span></h3>
+        </div>
+        <div id="cartItemsContainer">
+          <!-- Items injected here -->
+        </div>
+
+        <!-- Empty state -->
+        <div id="emptyCart" class="empty-cart" style="display:none">
+          <i class="fas fa-shopping-cart"></i>
+          <h3>Aapka cart khali hai</h3>
+          <p>Koi product cart mein nahi hai abhi. Pehle kuch add karein!</p>
+          <a href="products.html" class="btn btn-primary">
+            <i class="fas fa-store"></i> Shop Now
+          </a>
+        </div>
+
+        <div class="cart-actions" id="cartActions">
+          <a href="products.html" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Continue Shopping</a>
+          <button class="btn btn-danger" id="clearCartBtn"><i class="fas fa-trash"></i> Clear Cart</button>
+        </div>
+      </div>
+
+      <!-- ORDER SUMMARY -->
+      <div class="order-summary" id="orderSummaryBox">
+        <h3>Order Summary</h3>
+        <div class="summary-row"><span>Subtotal</span><span id="summarySubtotal">Rs. 0</span></div>
+        <div class="summary-row"><span>Shipping</span><span class="free">FREE</span></div>
+        <div class="summary-row"><span>Discount</span><span id="summaryDiscount" style="color:#27ae60">- Rs. 0</span></div>
+
+        <div class="coupon-box">
+          <input type="text" placeholder="Coupon code (WELCOME20)" id="couponInput"/>
+          <button id="couponApplyBtn">Apply</button>
+        </div>
+        <div id="couponMsg" class="coupon-msg"></div>
+
+        <div class="summary-total">
+          <span>Total</span>
+          <span id="summaryTotal">Rs. 0</span>
+        </div>
+
+        <button class="btn btn-primary checkout-btn" id="checkoutBtn">
+          Proceed to Checkout <i class="fas fa-arrow-right"></i>
+        </button>
+
+        <div class="secure-badges">
+          <span><i class="fas fa-lock"></i> Secure</span>
+          <span><i class="fas fa-shield-alt"></i> Protected</span>
+          <span><i class="fab fa-cc-visa"></i> All Cards</span>
+          <span><i class="fas fa-money-bill-wave"></i> COD</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- YOU MAY ALSO LIKE -->
+  <section class="section">
+    <h2 class="section-title">You May Also <span>Like</span></h2>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="prod-img"><img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&q=80" alt="Perfume"/></div>
+        <div class="prod-info"><h4>Luxury Perfume</h4><div class="stars">★★★★☆</div>
+          <div class="price-row"><span class="price">Rs. 2,800</span></div>
+          <button class="btn btn-sm" data-product="perfume-001" data-name="Luxury Perfume" data-price="2800"
+            data-image="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&q=80" data-category="Fashion">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="prod-img"><img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=400&q=80" alt="Shoes"/></div>
+        <div class="prod-info"><h4>Running Shoes</h4><div class="stars">★★★★★</div>
+          <div class="price-row"><span class="price">Rs. 6,200</span></div>
+          <button class="btn btn-sm" data-product="shoes-001" data-name="Running Shoes" data-price="6200"
+            data-image="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=400&q=80" data-category="Sports">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="prod-img"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80" alt="Phone"/></div>
+        <div class="prod-info"><h4>Smartphone Pro</h4><div class="stars">★★★★★</div>
+          <div class="price-row"><span class="price">Rs. 85,000</span></div>
+          <button class="btn btn-sm" data-product="phone-001" data-name="Smartphone Pro" data-price="85000"
+            data-image="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80" data-category="Electronics">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="prod-img"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=80" alt="Bag"/></div>
+        <div class="prod-info"><h4>Designer Handbag</h4><div class="stars">★★★★☆</div>
+          <div class="price-row"><span class="price">Rs. 5,500</span></div>
+          <button class="btn btn-sm" data-product="bag-001" data-name="Designer Handbag" data-price="5500"
+            data-image="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=80" data-category="Fashion">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Shop<span>Now</span></a>
+        <p>Pakistan ka #1 online shopping destination.</p>
+        <div class="socials">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a><a href="products.html">Products</a>
+        <a href="about.html">About</a><a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p><i class="fas fa-phone"></i> +92 300 1234567</p>
+        <p><i class="fas fa-envelope"></i> info@shopnow.pk</p>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 ShopNow. All rights reserved.</p></div>
+  </footer>
+
+  <script src="cart-engine.js"></script>
+  <script src="script.js"></script>
+  <script>
+  // ---- Cart Page Logic ----
+  let discountPercent = 0;
+
+  function renderCart() {
+    const cart = ShopCart.getCart();
+    const container = document.getElementById('cartItemsContainer');
+    const emptyDiv  = document.getElementById('emptyCart');
+    const actionsDiv= document.getElementById('cartActions');
+    const summaryBox= document.getElementById('orderSummaryBox');
+
+    container.innerHTML = '';
+
+    if (cart.length === 0) {
+      emptyDiv.style.display  = 'flex';
+      actionsDiv.style.display = 'none';
+      summaryBox.style.display = 'none';
+      document.getElementById('cartCountLabel').textContent = '(0)';
+      return;
+    }
+
+    emptyDiv.style.display   = 'none';
+    actionsDiv.style.display = 'flex';
+    summaryBox.style.display = 'block';
+    document.getElementById('cartCountLabel').textContent = `(${cart.length})`;
+
+    cart.forEach(item => {
+      const itemTotal = item.price * item.qty;
+      const el = document.createElement('div');
+      el.className = 'cart-item';
+      el.id = 'ci-' + item.id;
+      el.innerHTML = `
+        <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/90x90?text=No+Image'"/>
+        <div class="cart-item-info">
+          <h4>${item.name}</h4>
+          <p class="item-category"><i class="fas fa-tag"></i> ${item.category}</p>
+          <p class="item-price">${ShopCart.fmt(item.price)} <span class="per-unit">/ per item</span></p>
+        </div>
+        <div class="cart-qty">
+          <button onclick="cartQtyChange('${item.id}', -1)" title="Decrease">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button onclick="cartQtyChange('${item.id}', 1)" title="Increase">+</button>
+        </div>
+        <div class="cart-item-total">${ShopCart.fmt(itemTotal)}</div>
+        <button class="remove-btn" onclick="cartRemove('${item.id}')" title="Remove item">
+          <i class="fas fa-trash-alt"></i>
+        </button>
+      `;
+      container.appendChild(el);
+    });
+
+    updateSummary();
+  }
+
+  function updateSummary() {
+    const cart = ShopCart.getCart();
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const discountAmt = Math.round(subtotal * discountPercent / 100);
+    const total = subtotal - discountAmt;
+
+    document.getElementById('summarySubtotal').textContent  = ShopCart.fmt(subtotal);
+    document.getElementById('summaryDiscount').textContent  = '- ' + ShopCart.fmt(discountAmt);
+    document.getElementById('summaryTotal').textContent     = ShopCart.fmt(total);
+  }
+
+  function cartQtyChange(id, delta) {
+    ShopCart.changeQty(id, delta);
+    // update item total in DOM without full re-render
+    const cart = ShopCart.getCart();
+    const item = cart.find(i => i.id === id);
+    if (!item) { renderCart(); return; }
+    const el = document.getElementById('ci-' + id);
+    if (el) {
+      el.querySelector('.qty-num').textContent = item.qty;
+      el.querySelector('.cart-item-total').textContent = ShopCart.fmt(item.price * item.qty);
+    }
+    updateSummary();
+  }
+
+  function cartRemove(id) {
+    const el = document.getElementById('ci-' + id);
+    if (el) {
+      el.style.transition = 'all 0.35s ease';
+      el.style.opacity = '0';
+      el.style.transform = 'translateX(60px)';
+      setTimeout(() => { ShopCart.removeItem(id); renderCart(); }, 350);
+    } else {
+      ShopCart.removeItem(id);
+      renderCart();
+    }
+  }
+
+  // Clear cart
+  document.getElementById('clearCartBtn').addEventListener('click', () => {
+    if (confirm('Kya aap cart clear karna chahte hain?')) {
+      ShopCart.clearCart();
+      discountPercent = 0;
+      document.getElementById('couponMsg').textContent = '';
+      document.getElementById('couponInput').value = '';
+      renderCart();
+    }
+  });
+
+  // Coupon
+  document.getElementById('couponApplyBtn').addEventListener('click', () => {
+    const code = document.getElementById('couponInput').value.trim().toUpperCase();
+    const msg  = document.getElementById('couponMsg');
+    if (code === 'WELCOME20') {
+      discountPercent = 20;
+      msg.style.color = '#27ae60';
+      msg.innerHTML = '<i class="fas fa-tag"></i> 20% discount apply ho gaya!';
+      updateSummary();
+    } else if (code === '') {
+      msg.style.color = '#e74c3c';
+      msg.textContent = 'Coupon code enter karein.';
+    } else {
+      discountPercent = 0;
+      msg.style.color = '#e74c3c';
+      msg.textContent = '✗ Invalid coupon. Try "WELCOME20"';
+      updateSummary();
+    }
+  });
+
+  // Checkout
+  document.getElementById('checkoutBtn').addEventListener('click', () => {
+    const cart = ShopCart.getCart();
+    if (cart.length === 0) { alert('Cart khali hai!'); return; }
+    alert('✅ Shukriya! Aapka order place ho gaya.\nHum jald hi aapse rabta karenge.');
+    ShopCart.clearCart();
+    discountPercent = 0;
+    renderCart();
+  });
+
+  // Init
+  document.addEventListener('DOMContentLoaded', renderCart);
+  </script>
+
+  <style>
+    .empty-cart {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 2rem;
+      text-align: center;
+      gap: 1rem;
+      background: var(--light);
+      border-radius: 20px;
+      border: 2px dashed var(--border);
+    }
+    .empty-cart i {
+      font-size: 4rem;
+      color: var(--border);
+    }
+    .empty-cart h3 { color: var(--dark); font-size: 1.4rem; }
+    .empty-cart p  { color: var(--text-muted); }
+
+    .per-unit { font-size: 0.75rem; color: var(--text-muted); font-weight: 400; }
+
+    .btn-danger {
+      background: transparent;
+      color: #e74c3c;
+      border: 2px solid #e74c3c;
+      padding: 0.75rem 1.8rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.25s;
+    }
+    .btn-danger:hover { background: #e74c3c; color: #fff; }
+
+    .checkout-btn { width: 100%; margin-top: 1.5rem; font-size: 1.05rem; justify-content: center; }
+
+    @keyframes cartSlideOut {
+      to { opacity: 0; transform: translateX(60px); }
+    }
+  </style>
+</body>
+</html>

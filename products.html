@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopNow - Products</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Shop<span>Now</span></a>
+      <nav class="nav" id="nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link active">Products</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="cart.html" class="nav-link cart-link">
+          <i class="fas fa-shopping-cart"></i> Cart
+          <span class="badge cart-badge-count" style="display:none">0</span>
+        </a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <h1>Our <span>Products</span></h1>
+    <p>Explore our wide range of quality products</p>
+  </div>
+
+  <section class="section">
+    <div class="filter-bar">
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-cat="all">All</button>
+        <button class="filter-btn" data-cat="fashion">Fashion</button>
+        <button class="filter-btn" data-cat="electronics">Electronics</button>
+        <button class="filter-btn" data-cat="home">Home</button>
+        <button class="filter-btn" data-cat="sports">Sports</button>
+      </div>
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search products..." id="searchInput"/>
+      </div>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+
+      <div class="product-card" data-cat="electronics">
+        <div class="prod-img"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" alt="Watch"/><span class="badge-new">New</span></div>
+        <div class="prod-info">
+          <h4>Premium Watch</h4><div class="stars">★★★★★</div>
+          <div class="price-row"><span class="price">Rs. 4,500</span><span class="old-price">Rs. 6,000</span></div>
+          <button class="btn btn-sm" data-product="watch-001" data-name="Premium Watch" data-price="4500"
+            data-image="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" data-category="Electronics">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="fashion">
+        <div class="prod-img"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" alt="Shoes"/><span class="badge-sale">Sale</span></div>
+        <div class="prod-info">
+          <h4>Nike Sneakers</h4><div class="stars">★★★★☆</div>
+          <div class="price-row"><span class="price">Rs. 7,500</span><span class="old-price">Rs. 9,000</span></div>
+          <button class="btn btn-sm" data-product="nike-001" data-name="Nike Sneakers" data-price="7500"
+            data-image="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" data-category="Fashion">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="electronics">
+        <div class="prod-img"><img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&q=80" alt="Headphones"/></div>
+        <div class="prod-info">
+          <h4>Wireless Headphones</h4><div class="stars">★★★★★</div>
+          <div class="price-row"><span class="price">Rs. 8,999</span></div>
+          <button class="btn btn-sm" data-product="headphones-001" data-name="Wireless Headphones" data-price="8999"
+            data-image="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&q=80" data-category="Electronics">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="fashion">
+        <div class="prod-img"><img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&q=80" alt="Perfume"/><span class="badge-new">Hot</span></div>
+        <div class="prod-info">
+          <h4>Luxury Perfume</h4><div class="stars">★★★★☆</div>
+          <div class="price-row"><span class="price">Rs. 2,800</span><span class="old-price">Rs. 3,500</span></div>
+          <button class="btn btn-sm" data-product="perfume-001" data-name="Luxury Perfume" data-price="2800"
+            data-image="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&q=80" data-category="Fashion">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="home">
+        <div class="prod-img"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80" alt="Sofa"/></div>
+        <div class="prod-info">
+          <h4>Modern Sofa</h4><div class="stars">★★★★★</div>
+          <div class="price-row"><span class="price">Rs. 45,000</span></div>
+          <button class="btn btn-sm" data-product="sofa-001" data-name="Modern Sofa" data-price="45000"
+            data-image="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80" data-category="Home">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="sports">
+        <div class="prod-img"><img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=400&q=80" alt="Running Shoes"/><span class="badge-sale">Sale</span></div>
+        <div class="prod-info">
+          <h4>Running Shoes</h4><div class="stars">★★★★★</div>
+          <div class="price-row"><span class="price">Rs. 6,200</span><span class="old-price">Rs. 8,000</span></div>
+          <button class="btn btn-sm" data-product="shoes-001" data-name="Running Shoes" data-price="6200"
+            data-image="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=400&q=80" data-category="Sports">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="electronics">
+        <div class="prod-img"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80" alt="Phone"/><span class="badge-new">New</span></div>
+        <div class="prod-info">
+          <h4>Smartphone Pro</h4><div class="stars">★★★★★</div>
+          <div class="price-row"><span class="price">Rs. 85,000</span></div>
+          <button class="btn btn-sm" data-product="phone-001" data-name="Smartphone Pro" data-price="85000"
+            data-image="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80" data-category="Electronics">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="home">
+        <div class="prod-img"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80" alt="Blender"/></div>
+        <div class="prod-info">
+          <h4>Kitchen Blender</h4><div class="stars">★★★★☆</div>
+          <div class="price-row"><span class="price">Rs. 3,500</span></div>
+          <button class="btn btn-sm" data-product="blender-001" data-name="Kitchen Blender" data-price="3500"
+            data-image="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80" data-category="Home">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="sports">
+        <div class="prod-img"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80" alt="Dumbbell"/></div>
+        <div class="prod-info">
+          <h4>Dumbbell Set</h4><div class="stars">★★★★★</div>
+          <div class="price-row"><span class="price">Rs. 12,000</span><span class="old-price">Rs. 15,000</span></div>
+          <button class="btn btn-sm" data-product="dumbbell-001" data-name="Dumbbell Set" data-price="12000"
+            data-image="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80" data-category="Sports">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="fashion">
+        <div class="prod-img"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=80" alt="Bag"/><span class="badge-sale">Sale</span></div>
+        <div class="prod-info">
+          <h4>Designer Handbag</h4><div class="stars">★★★★☆</div>
+          <div class="price-row"><span class="price">Rs. 5,500</span><span class="old-price">Rs. 7,000</span></div>
+          <button class="btn btn-sm" data-product="bag-001" data-name="Designer Handbag" data-price="5500"
+            data-image="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=80" data-category="Fashion">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="electronics">
+        <div class="prod-img"><img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&q=80" alt="Keyboard"/></div>
+        <div class="prod-info">
+          <h4>Mechanical Keyboard</h4><div class="stars">★★★★★</div>
+          <div class="price-row"><span class="price">Rs. 9,500</span></div>
+          <button class="btn btn-sm" data-product="keyboard-001" data-name="Mechanical Keyboard" data-price="9500"
+            data-image="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&q=80" data-category="Electronics">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="home">
+        <div class="prod-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Lamp"/></div>
+        <div class="prod-info">
+          <h4>Bedside Lamp</h4><div class="stars">★★★★☆</div>
+          <div class="price-row"><span class="price">Rs. 1,800</span></div>
+          <button class="btn btn-sm" data-product="lamp-001" data-name="Bedside Lamp" data-price="1800"
+            data-image="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" data-category="Home">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Shop<span>Now</span></a>
+        <p>Pakistan ka #1 online shopping destination.</p>
+        <div class="socials">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a><a href="products.html">Products</a>
+        <a href="about.html">About</a><a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p><i class="fas fa-phone"></i> +92 300 1234567</p>
+        <p><i class="fas fa-envelope"></i> info@shopnow.pk</p>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 ShopNow. All rights reserved.</p></div>
+  </footer>
+
+  <script src="cart-engine.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Filter
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const cat = this.dataset.cat;
+        document.querySelectorAll('.product-card').forEach(card => {
+          card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+        });
+      });
+    });
+
+    // Search
+    document.getElementById('searchInput').addEventListener('input', function () {
+      const v = this.value.toLowerCase();
+      document.querySelectorAll('.product-card').forEach(card => {
+        const name = card.querySelector('h4').textContent.toLowerCase();
+        card.style.display = name.includes(v) ? '' : 'none';
+      });
+    });
+
+    // Auto-filter from URL param e.g. products.html?cat=fashion
+    window.addEventListener('DOMContentLoaded', () => {
+      const cat = new URLSearchParams(location.search).get('cat');
+      if (cat) {
+        const btn = document.querySelector(`.filter-btn[data-cat="${cat}"]`);
+        if (btn) btn.click();
+      }
+    });
+  </script>
+</body>
+</html>
